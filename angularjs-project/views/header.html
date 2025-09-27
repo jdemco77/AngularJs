@@ -1,0 +1,22 @@
+<div class="header" ng-controller="HeaderController">
+    <div class="inner_header">
+        <div class="logo_container">
+            <h1>My<span>Site</span></h1>
+        </div>
+
+         <ul class="nav">
+            <li ng-repeat="item in headers">
+                <a ng-href="#!/{{item === 'Home' ? '' : item.toLowerCase()}}">{{item}}</a>
+            </li>
+        </ul>
+
+        <div class="user-logo-container">
+            <a ng-href="#!/login" ng-if="!user.loggedIn">
+                <img ng-src="{{getAvatar()}}" alt="User Icon" class="user-icon">
+            </a>
+            <div ng-if="user.loggedIn">
+                <p>Hello {{user.name}}</p>
+            </div>
+        </div>
+    </div>
+</div>

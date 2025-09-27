@@ -1,0 +1,17 @@
+<div class="login-container">
+    <h2 class="login-header">{{mainPageMessage}}</h2>
+    <p class="login-subheader">{{subPageMessage}}</p>
+    <form class="" ng-submit="submitLogin()">
+        <div class="row">
+            <label for="username">Enter your username</label>
+            <input type="text" ng-model="username" required />
+        </div>
+
+        <div class="row">
+            <label for="password">Enter your password</label>
+            <input type="password" ng-model="password" required />
+        </div>
+
+        <button class="button" type="submit">Login</button>
+    </form>
+</div>

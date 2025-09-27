@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>AngularJS Project</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+    
+    <script src="app.js"></script>
+    <script src="controllers/mainController.js"></script>
+    <script src="controllers/headerController.js"></script>
+    <script src="controllers/pagesController.js"></script>
+    <script src="directives/directiveController.js"></script>
+    <script src="directives/loginController.js"></script>
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/login.css">
+    
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .success { color: green; font-weight: bold; }
+        .box { border: 1px solid #ccc; padding: 20px; margin: 10px 0; }
+    </style>
+</head>
+
+<body >
+    <div ng-include="'../views/header.html'"></div>
+
+    <div class="main_container">
+        <div ng-view></div>
+    </div>
+</body>
+</html>
+
+
+ <!-- <script>
+        setTimeout(function() {
+            if (window.angular) {
+                console.log('AngularJS loaded');
+                var app = angular.module('myApp');
+                if (app) {
+                    console.log('myApp module found');
+                }
+            }
+        }, 1000);
+    </script> -->
