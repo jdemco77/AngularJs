@@ -5,18 +5,16 @@
         </div>
 
          <ul class="nav">
-            <li ng-repeat="item in headers">
+            <li ng-repeat="item in headers" ng-if="!(item === 'Login' && user.isLoggedIn)">
+                <a ng-href="#!/{{ h.toLowerCase() }}">{{ h }}</a>
                 <a ng-href="#!/{{item === 'Home' ? '' : item.toLowerCase()}}">{{item}}</a>
             </li>
         </ul>
 
-        <div class="user-logo-container">
-            <a ng-href="#!/login" ng-if="!user.loggedIn">
-                <img ng-src="{{getAvatar()}}" alt="User Icon" class="user-icon">
-            </a>
-            <div ng-if="user.loggedIn">
-                <p>Hello {{user.name}}</p>
-            </div>
+        <div ng-if="user.isLoggedIn" class="user-profile" >
+            <p>{{user.username}}</p>
         </div>
+
+
     </div>
 </div>

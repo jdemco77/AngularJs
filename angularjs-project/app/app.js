@@ -29,4 +29,10 @@ myApp.config(['$routeProvider', '$locationProvider', function($routeProvider, $l
 myApp.run(['$rootScope', function($rootScope) {
     console.log('App run phase');
     $rootScope.appName = 'Legacy AngularJS App';
+
+    // Initialize a shared user object on $rootScope for simple cross-controller sharing
+    $rootScope.user = {
+        loggedIn: false,
+        name: 'Guest'
+    };
 }]);

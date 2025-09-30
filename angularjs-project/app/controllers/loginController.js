@@ -1,4 +1,4 @@
-myApp.controller('LoginController', ['$scope', '$rootScope', function($scope, $rootScope) {
+myApp.controller('LoginController', ['$scope', '$rootScope', 'AuthService', '$location',  function($scope, $rootScope, AuthService,$location) {
     $scope.username = '';
     $scope.password = '';
     $scope.rememberMe = false;
@@ -7,14 +7,20 @@ myApp.controller('LoginController', ['$scope', '$rootScope', function($scope, $r
     $scope.credentialMessage = 'Please enter your credentials to log in.';
 
     $scope.submitLogin = function() {
-        alert('Login submitted for user: ' + $scope.username + ' with password: ' + $scope.password);
-
-        if ($scope.password.length <= 12) {
-            alert('password must be longer than 12 characters');
-        } else {
-            $scope.mainPageMessage = 'Login successful! Welcome, ' + $scope.username + '.';
+        console.log("login submited from LoginCOntroller")
+        var wasSuccessfulLogin = AuthService.login($scope.username, $scope.password);
+        if (!wasSuccessfulLogin) {
+            $scope.mainPageMessage = 'Login failed: password must be at least 8 characters long.';
+            return;
         }
+        
+        $scope.username = '';
+        $scope.password = '';
+
+        var user = AuthService.getUser();
+        $rootScope.user = user; 
+        $scope.mainPageMessage = 'Login successful! Welcome, ' + user.username + '.';
+        $location.path('/');
     };
 
-    console.log('LoginController initialized');
 }]);

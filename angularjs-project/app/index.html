@@ -6,14 +6,23 @@
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
     
     <script src="app.js"></script>
+    <script src="services/authService.js"></script>    
+    
     <script src="controllers/mainController.js"></script>
     <script src="controllers/headerController.js"></script>
     <script src="controllers/pagesController.js"></script>
+    <script src="controllers/loginController.js"></script>
+    <script src="controllers/homeController.js"></script>
+    <script src="controllers/footerController.js"></script>
     <script src="directives/directiveController.js"></script>
-    <script src="directives/loginController.js"></script>
+    
+
     <link rel="stylesheet" href="../css/site.css">
     <link rel="stylesheet" href="../css/header.css">
     <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/about.css">
+    <link rel="stylesheet" href="../css/footer.css">
     
     <style>
         body { font-family: Arial, sans-serif; margin: 40px; }
@@ -28,6 +37,7 @@
     <div class="main_container">
         <div ng-view></div>
     </div>
+    <div ng-include="'../views/footer.html'"></div>
 </body>
 </html>
 

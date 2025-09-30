@@ -1,9 +1,7 @@
-myApp.controller('HeaderController', ['$scope', '$rootScope', function($scope, $rootScope) {
+myApp.controller('HeaderController', ['$scope', '$rootScope','AuthService',
+    function($scope, $rootScope,AuthService) {
+    
     $scope.headers=["Home","About","Contact","Login"];
-
-    $scope.user = {
-        loggedIn: false,
-        avatar: null
-    };
+    $rootScope.user = AuthService.getUser(); 
 
 }]);

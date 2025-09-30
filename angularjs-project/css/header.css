@@ -13,6 +13,9 @@
     margin: 0 auto;
     gap: 24px;
 }
+.username{
+    background-color: red;
+}
 
 .nav{
     height: 100%;
@@ -21,8 +24,7 @@
     justify-content: center;
     margin: 0;
     padding: 0;
-    gap: 18px;
-    flex: 1 1 auto; 
+
 }
 .nav a:last-child{
     padding-right:0%;
@@ -40,7 +42,7 @@
     transition: background 0.18s;
 }
 .nav li:hover {
-    background: rgba(102, 214, 248, 0.308);
+    background: rgba(67, 211, 255, 0.822);
 }
 
 .nav a{
